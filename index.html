@@ -17,8 +17,11 @@ button,input,select,textarea{font-family:inherit}
 main{max-width:680px;margin:0 auto;padding:12vh 20px 10vh}
 a{color:var(--fg);text-decoration:none;border-bottom:1px solid var(--line);transition:border-color .15s}
 a:hover{border-color:var(--fg)}
+a{position:relative}
+a::before{content:"";position:absolute;inset:-12px -6px}
 a[href^="#"]{border-bottom-style:dashed}
 a[href^="#"]::after{content:"\2193";display:inline-block;max-width:0;overflow:hidden;opacity:0;vertical-align:bottom;white-space:nowrap;transition:max-width .2s ease,opacity .2s ease,margin .2s ease}
+a.totop::after{content:"\2191"}
 a[href^="#"]:hover::after{max-width:1.2em;opacity:1;margin-left:.3em}
 h1{font-size:clamp(32px,6vw,44px);line-height:1.1;letter-spacing:-.03em;font-weight:600;margin:0 0 20px}
 h2{font-size:13px;font-weight:500;color:var(--muted);letter-spacing:.02em;margin:0 0 24px}
@@ -37,11 +40,16 @@ li{color:var(--muted);font-size:15px;padding-left:16px;position:relative;margin:
 li::before{content:"";position:absolute;left:2px;top:.78em;width:4px;height:4px;border-radius:50%;background:var(--muted)}
 .quote{font-size:18px;letter-spacing:-.01em;max-width:34em}
 footer{margin-top:88px;font-size:14px;color:var(--muted)}
+.clock{margin-top:-4px}
+.clock .time{color:var(--fg);font-variant-numeric:tabular-nums}
+.clock .colon{color:var(--muted);animation:blink 1s steps(1,end) infinite}
+@keyframes blink{50%{opacity:0}}
+@media (prefers-reduced-motion:reduce){.clock .colon{animation:none}}
 @media(max-width:560px){.row{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
-<main>
+<main id="top">
 
 <header>
   <p class="muted" style="font-size:14px;margin-bottom:40px">Dmitry Kozemiakin · Copenhagen</p>
@@ -168,7 +176,7 @@ footer{margin-top:88px;font-size:14px;color:var(--muted)}
   </div>
   <div class="row">
     <div class="k">Languages</div>
-    <div class="d" style="margin:0">English (full professional) · Russian, Lithuanian (native) · Danish (working)</div>
+    <div class="d" style="margin:0">English (fluent) · Russian, Lithuanian (native) · Danish (working)</div>
   </div>
   <div class="row">
     <div class="k">Outside work</div>
@@ -178,7 +186,26 @@ footer{margin-top:88px;font-size:14px;color:var(--muted)}
 
 <footer>
   <p><a href="mailto:mail@kozemiakin.com">mail@kozemiakin.com</a></p>
+  <p class="clock" id="clock" hidden>CPH <span class="time"><span id="clock-h"></span><span class="colon">:</span><span id="clock-m"></span></span> <span id="clock-utc"></span></p>
+  <p><a href="#top" class="totop">Back to top</a></p>
 </footer>
+<script>
+(function(){
+  var el=document.getElementById('clock'),h=document.getElementById('clock-h'),m=document.getElementById('clock-m'),u=document.getElementById('clock-utc');
+  if(!el||!window.Intl)return;
+  try{
+    var f=new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Copenhagen',hour:'2-digit',minute:'2-digit',hourCycle:'h23',timeZoneName:'shortOffset'});
+    function tick(){
+      var p=f.formatToParts(new Date()),o={};
+      p.forEach(function(x){o[x.type]=x.value});
+      h.textContent=o.hour;m.textContent=o.minute;
+      u.textContent=(o.timeZoneName||'').replace('GMT','UTC ').replace(/^UTC\s*$/,'UTC +0');
+      el.hidden=false;
+    }
+    tick();setInterval(tick,1000);
+  }catch(e){}
+})();
+</script>
 
 </main>
 </body>
