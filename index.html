@@ -40,9 +40,12 @@ a:hover{border-color:var(--fg)}
 a{position:relative}
 a::before{content:"";position:absolute;inset:-12px -6px}
 a[href^="#"]{border-bottom-style:dashed}
-a[href^="#"]::after{content:"\2193";display:inline-block;max-width:0;overflow:hidden;opacity:0;vertical-align:bottom;white-space:nowrap;transition:max-width .2s ease,opacity .2s ease,margin .2s ease}
-a.totop::after{content:"\2191"}
-a[href^="#"]:hover::after{max-width:1.2em;opacity:1;margin-left:.3em}
+/* Arrow sits outside the link box, so the underline never runs under it.
+   It appears pointing right, then turns to where the link goes. */
+a[href^="#"]::after{content:"\2192";position:absolute;left:100%;top:0;margin-left:.35em;line-height:inherit;opacity:0;transform:translateX(-.3em) rotate(0deg);transition:opacity .18s ease,transform .4s cubic-bezier(.2,.8,.2,1);pointer-events:none}
+a[href^="#"]:hover::after,a[href^="#"]:focus-visible::after{opacity:1;transform:translateX(0) rotate(90deg)}
+a.totop:hover::after,a.totop:focus-visible::after{transform:translateX(0) rotate(-90deg)}
+@media (prefers-reduced-motion:reduce){a[href^="#"]::after{transition:opacity .18s ease}}
 h1{font-size:clamp(var(--s3),6vw,var(--s4));line-height:1.1;letter-spacing:-.03em;font-weight:600;margin:0 0 var(--sp0)}
 h2{font-size:var(--s-1);font-weight:500;color:var(--muted);letter-spacing:.02em;margin:0 0 var(--sp0)}
 p{margin:0 0 var(--sp-1)}
