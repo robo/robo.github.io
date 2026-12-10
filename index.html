@@ -42,8 +42,7 @@ a::before{content:"";position:absolute;inset:-12px -6px}
 a[href^="#"]{border-bottom-style:dashed}
 /* Arrow sits outside the link box, so the underline never runs under it.
    It appears pointing right, then turns to where the link goes. */
-.arrow{--xh:.546em;position:absolute;left:100%;top:50%;width:var(--xh);height:var(--xh);margin:calc(var(--xh) / -2 + .09em) 0 0 .4em;display:block;transform-origin:50% 50%;visibility:hidden;opacity:0;transform:rotate(0deg);transition:transform .35s cubic-bezier(.3,.7,.2,1),opacity .35s cubic-bezier(.3,.7,.2,1),visibility 0s linear .35s;pointer-events:none}
-.arrow svg{display:block;width:100%;height:100%;overflow:visible}
+.arrow{position:absolute;left:100%;top:50%;width:1em;height:1em;margin:-.5em 0 0 .3em;line-height:1;text-align:center;display:block;transform-origin:50% 50%;visibility:hidden;opacity:0;transform:rotate(0deg);transition:transform .35s cubic-bezier(.3,.7,.2,1),opacity .35s cubic-bezier(.3,.7,.2,1),visibility 0s linear .35s;pointer-events:none}
 a:hover .arrow,a:focus-visible .arrow{visibility:visible;opacity:1;transform:rotate(90deg);transition:transform .35s cubic-bezier(.3,.7,.2,1),opacity 0s,visibility 0s}
 a.totop:hover .arrow,a.totop:focus-visible .arrow{transform:rotate(-90deg)}
 @media (prefers-reduced-motion:reduce){.arrow,a:hover .arrow,a:focus-visible .arrow{transition:none}}
@@ -85,7 +84,7 @@ footer p{margin-bottom:var(--sp-2)}
     <a href="mailto:mail@kozemiakin.com">mail@kozemiakin.com</a>
     <a href="https://www.linkedin.com/in/dimako/">LinkedIn</a>
     <a href="https://www.instagram.com/dimako/">Instagram</a>
-    <a href="#experience">Experience<span class="arrow" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path vector-effect="non-scaling-stroke" d="M.5 8h15M9.5 2 15.5 8l-6 6"/></svg></span></a>
+    <a href="#experience">Experience<span class="arrow" aria-hidden="true">&#8594;</span></a>
   </nav>
 </header>
 
@@ -190,7 +189,7 @@ footer p{margin-bottom:var(--sp-2)}
 <footer>
   <p><a href="mailto:mail@kozemiakin.com">mail@kozemiakin.com</a></p>
   <p class="clock" id="clock" hidden>CPH <span class="time"><span id="clock-h"></span><span class="colon">:</span><span id="clock-m"></span></span> <span id="clock-utc"></span></p>
-  <p><a href="#top" class="totop">Back to top<span class="arrow" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path vector-effect="non-scaling-stroke" d="M.5 8h15M9.5 2 15.5 8l-6 6"/></svg></span></a></p>
+  <p><a href="#top" class="totop">Back to top<span class="arrow" aria-hidden="true">&#8594;</span></a></p>
 </footer>
 <script>
 (function(){
