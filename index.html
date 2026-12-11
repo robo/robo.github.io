@@ -68,6 +68,16 @@ ul{margin:var(--sp-2) 0 0;padding:0;list-style:none}
 li{color:var(--muted);padding-left:var(--sp-1);position:relative;margin:var(--sp-3) 0}
 li::before{content:"";position:absolute;left:2px;top:calc(var(--phi) * .5em - 2px);width:4px;height:4px;border-radius:50%;background:var(--muted)}
 .quote{font-size:clamp(var(--s1),4.5vw,var(--s2));line-height:1.3;letter-spacing:-.02em;max-width:34em}
+/* Download button: bordered pill, same line colour as the rows; arrow drops on hover */
+a.dl{display:inline-flex;align-items:center;gap:var(--sp-2);margin-top:var(--sp1);padding:var(--sp-2) var(--sp-1) var(--sp-2) calc(var(--sp-1) * .8);border:1px solid var(--line);border-radius:8px;transition:border-color .15s}
+a.dl:hover,a.dl:focus-visible{border-color:var(--fg)}
+a.dl::before{inset:0}
+a.dl svg{width:1.15em;height:1.15em;flex:none;color:var(--muted);transition:color .15s}
+a.dl:hover svg{color:var(--fg)}
+a.dl .drop{transition:transform .3s cubic-bezier(.3,.7,.2,1)}
+a.dl:hover .drop,a.dl:focus-visible .drop{transform:translateY(1.5px)}
+a.dl .sz{color:var(--muted);font-size:var(--s-1)}
+@media (prefers-reduced-motion:reduce){a.dl .drop{transition:none}}
 footer{margin-top:var(--sp2);color:var(--muted)}
 footer p{margin-bottom:var(--sp-2)}
 /* Instagram peek: a photo follows the cursor over the link; moving across it flips photos */
@@ -201,6 +211,8 @@ footer p{margin-bottom:var(--sp-2)}
     <div class="d" style="margin-top:0">2:49 marathoner; I also train a small group of endurance athletes. Licensed private pilot (EASA PPL), sailor, and always up for the next adventure.</div>
   </div>
 </section>
+
+<p><a class="dl" href="Dmitry-Kozemiakin-Resume.pdf" download="Dmitry-Kozemiakin-Resume.pdf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><g class="drop"><path d="M12 11.5v6"/><path d="m9.5 15 2.5 2.5 2.5-2.5"/></g></svg>Download resume as PDF <span class="sz">33 KB</span></a></p>
 
 <footer>
   <p><a href="mailto:mail@kozemiakin.com">mail@kozemiakin.com</a></p>
