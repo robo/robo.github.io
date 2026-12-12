@@ -295,6 +295,25 @@ footer p{margin-bottom:var(--sp-2)}
   els.forEach(function(e){e.classList.add('rv');io.observe(e)});
 })();
 </script>
+<script>
+(function(){
+  var sec=document.getElementById('experience');
+  if(!sec||!window.history||!history.replaceState)return;
+  var lock=false,t=0,raf=0;
+  function update(){
+    raf=0;if(lock)return;
+    var h=sec.getBoundingClientRect().top<=window.innerHeight/3?'#experience':'';
+    if(location.hash!==h)history.replaceState(history.state,'',location.pathname+location.search+h);
+  }
+  function unlock(){clearTimeout(t);if(!lock)return;lock=false;update()}
+  document.addEventListener('click',function(e){
+    var a=e.target.closest&&e.target.closest('a[href^="#"]');
+    if(!a)return;lock=true;clearTimeout(t);t=setTimeout(unlock,1200);
+  });
+  window.addEventListener('scrollend',unlock);
+  window.addEventListener('scroll',function(){if(!raf)raf=requestAnimationFrame(update)},{passive:true});
+})();
+</script>
 
 </main>
 </body>
