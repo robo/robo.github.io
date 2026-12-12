@@ -99,6 +99,9 @@ footer p{margin-bottom:var(--sp-2)}
 .clock .colon{color:var(--muted);animation:blink 1s steps(1,end) infinite}
 @keyframes blink{50%{opacity:0}}
 @media (prefers-reduced-motion:reduce){.clock .colon{animation:none}}
+.rv{opacity:0;transform:translateY(var(--sp-3));transition:opacity .8s cubic-bezier(.2,.6,.2,1),transform .8s cubic-bezier(.2,.6,.2,1)}
+.rv.in{opacity:1;transform:none}
+@media print{.rv{opacity:1;transform:none}}
 @media(min-width:720px){section,footer{margin-top:var(--sp3)}}
 @media(max-width:560px){.row{grid-template-columns:1fr}.lede{font-size:var(--s0);line-height:var(--phi)}}
 </style>
@@ -270,6 +273,26 @@ footer p{margin-bottom:var(--sp-2)}
   link.addEventListener('mousemove',function(e){peek.classList.add('on');move(e)});
   link.addEventListener('mouseleave',function(){peek.classList.remove('on')});
   window.addEventListener('scroll',function(){peek.classList.remove('on')},{passive:true});
+})();
+</script>
+<script>
+(function(){
+  if(!('IntersectionObserver' in window)||(window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches))return;
+  var els=[].slice.call(document.querySelectorAll('section > h2, section > p, section > .row, footer > p')),vh=window.innerHeight;
+  els=els.filter(function(e){return e.getBoundingClientRect().top>vh});
+  if(!els.length)return;
+  function done(ev){var e=ev.currentTarget;if(ev.target!==e)return;e.classList.remove('rv','in');e.style.transitionDelay='';e.removeEventListener('transitionend',done)}
+  var io=new IntersectionObserver(function(list){
+    var n=0;
+    list.forEach(function(x){
+      if(!x.isIntersecting)return;
+      var e=x.target;io.unobserve(e);
+      e.style.transitionDelay=(n++*60)+'ms';
+      e.addEventListener('transitionend',done);
+      e.classList.add('in');
+    });
+  },{rootMargin:'0px 0px -32px 0px'});
+  els.forEach(function(e){e.classList.add('rv');io.observe(e)});
 })();
 </script>
 
