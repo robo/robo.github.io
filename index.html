@@ -13,8 +13,8 @@
 <link rel="preload" href="fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <style>
 @font-face{font-family:"Inter";font-style:normal;font-weight:100 900;font-display:swap;src:url("fonts/inter-latin-wght-normal.woff2") format("woff2-variations"),url("fonts/inter-latin-wght-normal.woff2") format("woff2")}
-:root{--bg:#08090a;--fg:#f7f8f8;--muted:#8a8f98;--line:#1d1e21;--link-line:#5a5d63;--sel:#F5F3C0;--accent:#8b8ef5;--todo:#f2c94c}
-@media (prefers-color-scheme: light){:root{--bg:#fbfbfc;--fg:#0f1012;--muted:#696d74;--line:#e6e7ea;--link-line:#8f9298;--sel:#EEEA95;--accent:#5e6ad2;--todo:#9a6b00}}
+:root{--bg:#08090a;--fg:#f7f8f8;--muted:#8a8f98;--line:#1d1e21;--link-line:#5a5d63;--sel:#F5F3C0;--focus-fill:#222211;--focus-ring:#636136;--focus-text:var(--fg);--accent:#8b8ef5;--todo:#f2c94c}
+@media (prefers-color-scheme: light){:root{--bg:#fbfbfc;--fg:#0f1012;--muted:#696d74;--line:#e6e7ea;--link-line:#8f9298;--sel:#EEEA95;--focus-fill:var(--sel);--focus-ring:#e7e169;--focus-text:#0f1012;--accent:#5e6ad2;--todo:#9a6b00}}
 /* Golden-ratio system: sizes step by phi and sqrt(phi); line-height is phi;
    all spacing derives from one unit u = 1rem * phi (one body line). */
 :root{
@@ -45,6 +45,13 @@ a:hover{border-color:var(--fg)}
 a{position:relative}
 a::before{content:"";position:absolute;inset:calc(var(--sp-2) * -1) calc(var(--sp-3) * -1)}
 a[href^="#"]{border-bottom-style:dashed}
+/* Keyboard focus: soft amber box. Box-shadow spread acts as padding, so nothing shifts */
+:focus-visible{outline:2px solid var(--focus-ring);outline-offset:2px}
+[tabindex="-1"]:focus{outline:none}
+a:focus-visible{outline:none;border-bottom-color:transparent;color:var(--focus-text)}
+a:focus-visible .arrow{color:var(--fg)}
+a:focus-visible::after{content:"";position:absolute;inset:calc((var(--sp-3) + 1px) * -1);border:1px solid var(--focus-ring);border-radius:calc(var(--sp-3) / var(--phi));background:var(--focus-fill);z-index:-1;pointer-events:none}
+a:focus-visible .arrow{margin-left:calc(var(--sp-3) * 2 + 2px)}
 /* Arrow sits outside the link box, so the underline never runs under it.
    It appears pointing right, then turns to where the link goes. */
 .arrow{position:absolute;left:100%;top:50%;width:1em;height:1em;margin:-.5em 0 0 var(--sp-3);line-height:1;text-align:center;display:block;transform-origin:50% 50%;visibility:hidden;opacity:0;transform:rotate(0deg);transition:transform .35s cubic-bezier(.3,.7,.2,1),opacity .35s cubic-bezier(.3,.7,.2,1),visibility 0s linear .35s;pointer-events:none}
@@ -71,7 +78,10 @@ li::before{content:"";position:absolute;left:2px;top:calc(var(--phi) * .5em - 2p
 /* Download button: bordered pill, same line colour as the rows; arrow drops on hover */
 .dl-wrap{margin:var(--sp1) 0 0}
 a.dl{display:inline-flex;align-items:center;gap:var(--sp-2);padding:var(--sp-2) var(--sp-1);border:1px solid var(--line);border-radius:var(--sp-3);transition:border-color .15s}
-a.dl:hover,a.dl:focus-visible{border-color:var(--fg)}
+a.dl:hover{border-color:var(--fg)}
+a.dl:focus-visible{border-color:var(--focus-ring);background:var(--focus-fill)}
+a.dl:focus-visible svg,a.dl:focus-visible .sz{color:var(--focus-text)}
+a.dl:focus-visible::after{content:none}
 a.dl::before{inset:0}
 a.dl svg{width:var(--s1);height:var(--s1);flex:none;color:var(--muted);transition:color .15s}
 a.dl:hover svg{color:var(--fg)}
@@ -94,7 +104,7 @@ footer p{margin-bottom:var(--sp-2)}
 </style>
 </head>
 <body>
-<main id="top">
+<main id="top" tabindex="-1">
 
 <header>
   <p class="muted meta">Resume · Dmitry Kozemiakin · Copenhagen, Denmark</p>
@@ -154,7 +164,7 @@ footer p{margin-bottom:var(--sp-2)}
   </div>
 </section>
 
-<section id="experience">
+<section id="experience" tabindex="-1">
   <h2>Experience</h2>
   <div class="row">
     <div class="k">2022 – now</div>
