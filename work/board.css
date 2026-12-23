@@ -69,6 +69,10 @@ section{margin-top:var(--sp2)}
 .quote{font-size:clamp(var(--s1),4.5vw,var(--s2));line-height:var(--rt);letter-spacing:-.02em;max-width:34em}
 footer{margin-top:var(--sp2);color:var(--muted)}
 footer p{margin-bottom:var(--sp-2)}
+.clock .time{color:var(--fg);font-variant-numeric:tabular-nums}
+.clock .colon{color:var(--muted);animation:blink 1s steps(1,end) infinite}
+@keyframes blink{50%{opacity:0}}
+@media (prefers-reduced-motion:reduce){.clock .colon{animation:none}}
 /* Scroll reveal: rows hide their children, not themselves, so the rule can draw in first */
 body{position:relative}
 .row{transition:border-color .4s}

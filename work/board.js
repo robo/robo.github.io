@@ -1,3 +1,19 @@
+/* Copenhagen clock, same as the resume footer */
+(function(){
+  var el=document.getElementById('clock'),h=document.getElementById('clock-h'),m=document.getElementById('clock-m'),u=document.getElementById('clock-utc');
+  if(!el||!window.Intl)return;
+  try{
+    var f=new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Copenhagen',hour:'2-digit',minute:'2-digit',hourCycle:'h23',timeZoneName:'shortOffset'});
+    function tick(){
+      var p=f.formatToParts(new Date()),o={};
+      p.forEach(function(x){o[x.type]=x.value});
+      h.textContent=o.hour;m.textContent=o.minute;
+      u.textContent=(o.timeZoneName||'').replace('GMT','UTC ').replace(/^UTC\s*$/,'UTC +0');
+      el.hidden=false;
+    }
+    tick();setInterval(tick,1000);
+  }catch(e){}
+})();
 /* Scroll reveal: each text block below the fold resolves from ASCII into type, once per page load.
    Drawn on a canvas laid over the block; the real text stays in the DOM, invisible until the end. */
 (function(){
